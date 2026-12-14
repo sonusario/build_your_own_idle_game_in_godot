@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root {
-  --bg: #f6f7f2;
+  --bg: #f5f6f6;
   --panel: #ffffff;
   --panel-2: #eef1e8;
   --line: #d9ddd0;
@@ -149,9 +149,9 @@ nav.side {
 .side .part > button {
   display: flex; width: 100%; align-items: baseline; gap: 6px;
   border: 0; background: none; text-align: left; cursor: pointer;
-  padding: 4px 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+  padding: 4px 14px; font-size: 14px; font-weight: 600; color: var(--muted);
 }
-.side .part > button span.count { margin-left: auto; font-weight: 500; letter-spacing: 0; }
+.side .part > button span.count { margin-left: auto; font-weight: 500; }
 .side .part > button .chev { flex: none; width: 10px; height: 10px; align-self: center; transition: transform .15s; }
 .side .part.closed > button .chev { transform: rotate(-90deg); }
 .side .part > button:hover { color: var(--ink); }
@@ -175,13 +175,13 @@ nav.side {
 .side .foot button { border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
 
 main { padding: 24px 32px 80px; max-width: 920px; width: 100%; }
-.crumb { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.crumb { color: var(--muted); }
 article.ch { display: none; }
 main [id] { scroll-margin-top: 70px; }
 article.ch.show { display: block; }
 article.ch > h2 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
-.meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-.meta .chip { background: var(--panel-2); border-radius: 99px; padding: 2px 10px; }
+.meta { display: flex; gap: 0 6px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+.meta > * + *::before { content: "·"; margin-right: 6px; }
 article h3 { font-size: 20px; margin: 30px 0 8px; }
 article h4 { font-size: 16px; margin: 20px 0 6px; }
 article p, article li { max-width: 72ch; }
@@ -237,14 +237,13 @@ aside.tip { background: var(--tip); border-color: var(--tip-line); }
 aside.warn { background: var(--warn); border-color: var(--warn-line); }
 aside > :first-child { margin-top: 0; }
 aside > :last-child { margin-bottom: 0; }
-aside.why::before { content: "Why do it this way?"; display: block; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px; }
-aside.why[data-q]::before { content: attr(data-q); text-transform: none; letter-spacing: 0; font-size: 15px; color: var(--text); }
-aside.tip::before { content: "Tip"; display: block; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px; }
-aside.warn::before { content: "Watch out"; display: block; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px; }
+aside.why::before { content: "Why do it this way?"; display: block; font-weight: 600; font-size: 15px; color: var(--muted); margin-bottom: 4px; }
+aside.why[data-q]::before { content: attr(data-q); color: var(--text); }
+aside.tip::before { content: "Tip"; display: block; font-weight: 600; font-size: 15px; color: var(--muted); margin-bottom: 4px; }
+aside.warn::before { content: "Watch out"; display: block; font-weight: 600; font-size: 15px; color: var(--muted); margin-bottom: 4px; }
 .branch { background: var(--branch); border-color: var(--branch-line); }
 .branch > .branch-tag, li > .branch-tag {
-  display: inline-block; font-size: 12px; font-weight: 700; color: var(--branch-line);
-  text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px;
+  display: inline-block; font-size: 14px; font-weight: 600; color: var(--branch-line); margin-bottom: 2px;
 }
 li.branch-step { border-left: 4px solid var(--branch-line) !important; }
 .branch > :last-child { margin-bottom: 0; }
@@ -310,8 +309,8 @@ dialog h2 { margin-top: 0; }
   display: flex; gap: 10px; align-items: center; box-shadow: 0 6px 24px rgb(0 0 0 / 0.25); font-size: 14px;
 }
 mark { background: color-mix(in srgb, var(--why-line) 45%, transparent); color: inherit; border-radius: 3px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 14px 0; }
-.cards > div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+.cards { margin: 14px 0; border-top: 1px solid var(--line); }
+.cards > div { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .cards > div h4 { margin: 0 0 4px; }
 .cards > div p { margin: 0; font-size: 14px; }
 
@@ -7416,7 +7415,7 @@ func _show_credits() -> void:
 <dialog id="aboutDlg" aria-labelledby="aboutTitle">
   <h2 id="aboutTitle">About this tutorial</h2>
   <p>A free, offline-capable tutorial for building an idle game in the Godot Engine. Your checkmarks and choices stay in this browser.</p>
-  <p><a href="https://github.com/sonusario/build_your_own_idle_game_in_godot" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://sonusario.github.io/">More projects</a> · Build <span id="buildNo"></span></p>
+  <p><a href="https://github.com/sonusario/build_your_own_idle_game_in_godot" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://sonusario.github.io/">More projects</a> · Version <span id="buildNo"></span></p>
   <p class="muted" style="font-size:13px">Not affiliated with the Godot Foundation. Godot links go to the official documentation at docs.godotengine.org.</p>
   <div class="upd-row"><button class="btn" id="updCheck">Check for update</button><button class="btn" id="updReload" title="Fetch the latest files and reload">Reload</button><span class="muted" id="updMsg" role="status"></span></div>
   <h3 style="font-size:16px">Changes</h3>
@@ -7432,7 +7431,7 @@ func _show_credits() -> void:
 
 <script>
 'use strict';
-const APP_BUILD = '1.6 (2026.11.15)';
+const APP_BUILD = '1.7 (2026.12.14)';
 const REPO = 'sonusario/build_your_own_idle_game_in_godot';
 const DOCS = 'https://docs.godotengine.org/en/stable/';
 const $ = id => document.getElementById(id);
@@ -7747,7 +7746,8 @@ function setNav(ch) {
   const vis = visible();
   const i = vis.indexOf(ch);
   const prev = vis[i - 1], next = vis[i + 1];
-  ch.prepend(el('div', { class: 'crumb' }, PARTS[ch.dataset.part]));
+  const crumb = el('span', { class: 'crumb' }, PARTS[ch.dataset.part]), meta = ch.querySelector(':scope > .meta');
+  if (meta) meta.prepend(crumb); else ch.querySelector('h2').after(el('div', { class: 'meta' }, crumb));
   const hasSteps = [...ch.querySelectorAll('ol.steps > li')].some(li => !li.hidden);
   const box = el('input', { type: 'checkbox' });
   box.checked = chapterDone(ch);
@@ -7895,8 +7895,8 @@ function wireUpdateButtons(o) {
         const m = o.buildRe.exec(await res.text());
         if (m) { name = m[1]; newer = newer || m[1] !== o.build; }
       } else if (live && mine && live - mine > 1000) newer = true;
-      if (newer) { say((name ? `Build ${name}` : 'A newer version') + ' is ready. Reload to start using it.'); offer(true); }
-      else { say('Up to date' + (o.build ? ` · build ${o.build}` : live ? ` · published ${day(live)}` : '') + '.'); offer(false); }
+      if (newer) { say((name ? `Version ${name}` : 'A newer version') + ' is ready. Reload to start using it.'); offer(true); }
+      else { say('Up to date' + (o.build ? ` · version ${o.build}` : live ? ` · published ${day(live)}` : '') + '.'); offer(false); }
     } catch (e) {
       say("Couldn't reach the site. Try again when online.");
     }
